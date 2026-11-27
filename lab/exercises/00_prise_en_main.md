@@ -147,13 +147,13 @@ Retenez ce résultat, il sera expliqué dans l'exercice 4 !
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _En regardant l'invite, c'est-à-dire le début de la ligne. Dans Codespace elle affiche mon nom et le dossier (@chm-khd ➜ /workspaces/atelier-reseau/lab (main) $), alors que dans le client elle affiche root@client:/#. J'ai aussi tapé hostname et ça m'a répondu client.._
 
 **Question 3.** Le client a l'adresse `172.20.1.50` et le site web `172.20.0.10`. Ces deux machines sont-elles sur le même réseau ? Quelle machine se trouve « entre » les deux ?
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Non, elles ne sont pas sur le même réseau. Le client est sur le LAN (172.20.1.0/24) et le site web est sur le WAN (172.20.0.0/24). La machine qui se trouve entre les deux est le routeur nat-router, qui a une adresse dans chaque réseau (172.20.1.254 côté LAN et 172.20.0.254 côté WAN). C'est lui qui fait passer les paquets d'un réseau à l'autre._
 
 ---
 
