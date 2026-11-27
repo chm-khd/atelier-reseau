@@ -35,18 +35,18 @@ sur la ligne `inet` se trouvent l'**adresse IP** et le **masque** (après le `/`
 
 | Information        | Valeur pour le client |
 | ------------------ | --------------------- |
-| Nom de l'interface | …                     |
-| Adresse MAC        | …                     |
-| Adresse IP         | …                     |
-| Masque (notation `/`) | …                  |
-| Adresse du réseau  | …                     |
+| Nom de l'interface | eth0                    |
+| Adresse MAC        | aa:56:ed:68:6e:d7                   |
+| Adresse IP         | 172.20.1.50                 |
+| Masque (notation `/`) | /24               |
+| Adresse du réseau  |172.20.1.0/24                 |
 
 **Question A.2.** Le masque est `/24`. Combien de machines différentes peut-on placer dans ce réseau ?
 (Indice : le dernier nombre de l'adresse peut varier de 0 à 255, mais 2 valeurs sont réservées.)
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Dans un /24 il y a 256 adresses (de 0 à 255), mais 2 sont réservées : l'adresse du réseau (172.20.1.0) et l'adresse de broadcast (172.20.1.255). On peut donc placer 254 machines._
 
 ### Étape 2 — Ma passerelle
 
@@ -65,7 +65,7 @@ ip route
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _La passerelle du client est 172.20.1.254 (ligne default via 172.20.1.254). C'est le routeur nat-router du lab, côté LAN._
 
 ---
 
@@ -104,7 +104,7 @@ eu besoin de cette information **avant** de pouvoir envoyer le ping ?
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Une nouvelle ligne est apparue : 172.20.1.2 dev eth0 lladdr da:56:f2:aa:e7:c7 REACHABLE. Elle associe l'IP du serveur DHCP à son adresse MAC. Le client en avait besoin car, sur un même réseau, une trame Ethernet s'envoie avec la MAC du destinataire. ARP permet de retrouver cette MAC à partir de l'IP._
 
 ### Étape 5 — Joindre une machine d'un autre réseau
 
@@ -121,7 +121,7 @@ a-t-il appris la MAC ? Expliquez pourquoi, en vous aidant de la fiche théorique
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Le client a appris la MAC de 172.20.1.254 (f6:79:42:9a:5d:65), c'est-à-dire celle de sa passerelle. 172.20.0.10 est sur un autre réseau : le client ne peut pas lui parler directement, il confie donc le paquet au routeur, et c'est la MAC du routeur qu'il lui faut._
 
 ---
 
@@ -141,7 +141,7 @@ cette différence ? (Indice : chaque routeur traversé diminue le TTL de 1.)
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Vers le routeur (172.20.1.254) le TTL est de 64, vers le site web (172.20.0.10) il est de 63. Ils sont différents car le paquet vers le site traverse un routeur (nat-router), qui diminue le TTL de 1._
 
 ### Étape 7 — traceroute
 
@@ -158,7 +158,7 @@ Dessinez (en texte) le chemin suivi : `client → … → internet`.
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Il y a 2 sauts. Le premier saut est 172.20.1.254. Chemin : client (172.20.1.50) → nat-router (172.20.1.254 / 172.20.0.254) → internet (172.20.0.10)._
 
 ### Étape 8 — Le lab est isolé
 
@@ -172,7 +172,7 @@ ping -c 2 -W 2 8.8.8.8
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Le ping échoue : 100 % de paquets perdus, avec le message « Destination Net Unreachable » renvoyé par le routeur 172.20.1.254. Le lab est isolé : derrière le routeur il n'y a que le faux Internet du lab (172.20.0.10), pas de route vers le vrai Internet. Donc 8.8.8.8 est injoignable._
 
 ---
 
@@ -182,18 +182,18 @@ ping -c 2 -W 2 8.8.8.8
 
 | Notion        | Explication en une phrase |
 | ------------- | ------------------------- |
-| Adresse IP    | …                         |
-| Adresse MAC   | …                         |
-| Passerelle    | …                         |
-| ARP           | …                         |
-| TTL           | …                         |
+| Adresse IP    | Adresse logique d'une machine sur un réseau, qui permet de la situer et de la joindre.                   |
+| Adresse MAC   | Adresse physique de la carte réseau, utilisée pour communiquer sur le réseau local.                   |
+| Passerelle    |Le routeur par lequel on passe pour joindre les machines d'un autre réseau.               |
+| ARP           | Protocole qui retrouve l'adresse MAC correspondant à une adresse IP sur le réseau local.               |
+| TTL           | Compteur du paquet qui diminue de 1 à chaque routeur traversé, pour éviter qu'il tourne indéfiniment.             |
 
 **Question D.2.** Vrai ou faux ? Justifiez : « Pour envoyer un paquet à `172.20.0.10`, le client met
 dans la trame la MAC de `172.20.0.10`. »
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Faux. La MAC de 172.20.0.10 n'est pas utilisée, car cette machine est sur un autre réseau. Le client met dans la trame la MAC de la passerelle (le routeur), qui transmet ensuite le paquet. L'adresse IP de destination, elle, reste 172.20.0.10._
 
 ---
 
