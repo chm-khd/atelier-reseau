@@ -80,14 +80,14 @@ indicateurs `[SYN]`, `[SYN, ACK]`, `[ACK]`. Comment s'appelle cet échange, et �
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Cet échange s'appelle la poignée de main TCP (three-way handshake) : SYN, SYN-ACK, ACK. Il sert à ouvrir la connexion entre le client et le serveur avant d'envoyer des données : chacun confirme qu'il est joignable et ils se mettent d'accord sur les numéros de séquence._
 
 **Question A.2.** Repérez le numéro du paquet contenant la **requête** `GET /` et celui contenant
 la **réponse** `200 OK`. Qui envoie chacun d'eux (IP source) ?
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Le paquet n°4 contient la requête GET / : il est envoyé par le client, IP source 172.20.1.50. Le paquet n°8 contient la réponse 200 OK (text/html) : il est envoyé par le serveur web, IP source 172.20.0.10._
 
 ---
 
@@ -108,14 +108,14 @@ la **réponse** `200 OK`. Qui envoie chacun d'eux (IP source) ?
 
 | Couche OSI         | Protocole | Champ observé       | Valeur dans ma capture |
 | ------------------ | --------- | ------------------- | ---------------------- |
-| 7 — Application    | HTTP      | Méthode et chemin   | …                      |
-| 4 — Transport      | TCP       | Port source         | …                      |
-| 4 — Transport      | TCP       | Port destination    | …                      |
-| 3 — Réseau         | IPv4      | IP source           | …                      |
-| 3 — Réseau         | IPv4      | IP destination      | …                      |
-| 3 — Réseau         | IPv4      | TTL                 | …                      |
-| 2 — Liaison        | Ethernet  | MAC source          | …                      |
-| 2 — Liaison        | Ethernet  | MAC destination     | …                      |
+| 7 — Application    | HTTP      | Méthode et chemin   | GET /                    |
+| 4 — Transport      | TCP       | Port source         | 46690                   |
+| 4 — Transport      | TCP       | Port destination    | 80                    |
+| 3 — Réseau         | IPv4      | IP source           | 172.20.1.50                  |
+| 3 — Réseau         | IPv4      | IP destination      | 172.20.0.10                 |
+| 3 — Réseau         | IPv4      | TTL                 | 64                   |
+| 2 — Liaison        | Ethernet  | MAC source          | aa:56:ed:68:6e:d7                   |
+| 2 — Liaison        | Ethernet  | MAC destination     | f6:79:42:9a:5d:65                  |
 | 1 — Physique       | —         | (non visible)       | —                      |
 
 **Question B.2.** Le port destination est `80`. Que désigne-t-il ? Le port source est un grand
@@ -123,14 +123,14 @@ nombre (ex. `52790`) : qui l'a choisi, et pourquoi n'est-il pas toujours le mêm
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Le port 80 désigne le service HTTP : c'est le port sur lequel le serveur web écoute. Le port source (46690) a été choisi par le système du client, qui prend un port libre dans une plage de ports temporaires. Il change à chaque nouvelle connexion (par exemple 46698 pour la seconde requête), ce qui permet de distinguer plusieurs connexions en même temps._
 
 **Question B.3.** La **MAC destination** est-elle celle du site web `internet` ? À quelle machine
 appartient-elle ? (Comparez avec `ip neigh` dans le terminal client, et repensez à l'exercice 1.)
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Non, la MAC destination (f6:79:42:9a:5d:65) n'est pas celle du site web. C'est celle du routeur nat-router (172.20.1.254), la passerelle du client : c'est la même MAC que celle vue avec ip neigh à l'exercice 1. Le site web est sur un autre réseau, donc le client envoie la trame au routeur._
 
 ### Étape 6 — Comparer avec un paquet sans HTTP
 
@@ -145,7 +145,7 @@ dans le paquet 1 ? Pourquoi ?
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Paquet 1 : Pile présente : eth > ip > tcp. Paquet 4 : Pile présente : eth > ip > tcp > http. La couche manquante dans le paquet 1 est la couche 7 (Application, HTTP). Le paquet 1 est un SYN qui sert seulement à ouvrir la connexion TCP : il ne transporte aucune donnée, donc pas de requête HTTP._
 
 ### Étape 7 — Regarder la réponse du serveur
 
@@ -161,7 +161,7 @@ données) ? Aidez-vous de la fiche théorique.
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Le Content-Type est text/html. La ligne Payload HTTP (extrait) contient le début de la page : <!doctype html> <html lang="fr"> <head> <meta charset="utf-8"> <title>Pseudo-Internet (lab)</title> .... Le Content-Type, qui décrit le format des données, se range dans la couche 7 (Application), avec HTTP._
 
 ---
 
@@ -172,19 +172,19 @@ qu'est l'**encapsulation**, en prenant l'exemple de la requête `GET /` que vous
 Complétez le schéma :
 
 ```
-[ Ethernet | IP | ……… | ……… ]
+[ Ethernet | IP | TCP | HTTP ]
    L2       L3    L4    L7
 ```
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _L'encapsulation, c'est le fait que chaque couche ajoute son propre en-tête autour des données reçues de la couche du dessus. Pour ma requête GET / : HTTP (L7) crée la requête, TCP (L4) ajoute les ports pour former un segment, IP (L3) ajoute les adresses IP pour former un paquet, et Ethernet (L2) ajoute les adresses MAC pour former une trame._
 
 **Question C.2.** Associez chaque nom de PDU à sa couche : **trame**, **paquet**, **segment**, **bit**.
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Couche 2 : trame. Couche 3 : paquet. Couche 4 : segment. Couche 1 : bit._
 
 ---
 
@@ -204,14 +204,14 @@ Quelle IP source voyez-vous côté WAN ? Comparez avec votre capture côté clie
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Côté WAN, l'IP source vue par le serveur est 172.20.0.254 (celle du routeur), alors que côté client elle était 172.20.1.50. Le NAT du routeur a remplacé l'adresse du client. Le curl /whoami l'a confirmé : « Your perceived source IP (post-NAT) is: 172.20.0.254 »._
 
 **Question P.2.** Sur votre propre ordinateur, ouvrez un site en `https://`. En quoi la capture
 serait-elle différente ? Quelles informations ne pourrait-on plus lire ?
 
 > 💬 **Votre réponse :**
 >
-> _Remplacez ce texte par votre réponse._
+> _Avec https, les données sont chiffrées (TLS). On verrait toujours les adresses IP, les ports et le début de la connexion, mais on ne pourrait plus lire le contenu HTTP : méthode, chemin, en-têtes et données de la page._
 
 ---
 
